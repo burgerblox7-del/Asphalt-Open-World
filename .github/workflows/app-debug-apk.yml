@@ -1,0 +1,23 @@
+name: app-debug-apk
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app-debug-apk:
+    name: app-debug-apk
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Verify HTML game file
+        run: |
+          test -s index.html
+          echo "index.html is present. No APK is built by this workflow."
