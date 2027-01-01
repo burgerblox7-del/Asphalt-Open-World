@@ -17,18 +17,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Prepare downloadable ZIP
+      - name: Verify the correct game file
         run: |
           test -s index.html
+          grep -Eiq '<title>[[:space:]]*Open City Drive[[:space:]]*</title>' index.html
+
+      - name: Prepare downloadable ZIP
+        run: |
           mkdir -p download
           cp index.html download/index.html
           cd download
-          zip -9 ../open-city-drive.zip index.html
+          zip -9 ../Open-City-Drive.zip index.html
 
       - name: Upload Open City Drive download
         uses: actions/upload-artifact@v4
         with:
           name: open-city-drive-download
-          path: open-city-drive.zip
+          path: Open-City-Drive.zip
           if-no-files-found: error
           retention-days: 30
