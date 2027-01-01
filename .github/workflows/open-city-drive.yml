@@ -10,14 +10,25 @@ permissions:
   contents: read
 
 jobs:
-  verify-site:
-    name: Verify Open City Drive site
+  package-site:
+    name: Package Open City Drive download
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Check site HTML
+      - name: Prepare downloadable ZIP
         run: |
           test -s index.html
-          echo "Open City Drive site HTML is present."
+          mkdir -p download
+          cp index.html download/index.html
+          cd download
+          zip -9 ../open-city-drive.zip index.html
+
+      - name: Upload Open City Drive download
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-city-drive-download
+          path: open-city-drive.zip
+          if-no-files-found: error
+          retention-days: 30
