@@ -1,0 +1,23 @@
+name: Open City Drive
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-site:
+    name: Verify Open City Drive site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check site HTML
+        run: |
+          test -s index.html
+          echo "Open City Drive site HTML is present."
