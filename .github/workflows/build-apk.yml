@@ -37,7 +37,7 @@ jobs:
             echo "Android sdkmanager was not found on this runner."
             exit 1
           fi
-          yes | "$SDKMANAGER" --licenses >/dev/null
+          printf "y\ny\ny\ny\ny\ny\ny\ny\ny\ny\n" | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
